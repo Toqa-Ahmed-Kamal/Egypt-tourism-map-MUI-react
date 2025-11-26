@@ -49,9 +49,7 @@ export default function SlideLayout({
           <Button variant="outlined" onClick={handleSecondaryClick}>
             Top rated place
           </Button>
-          <Button variant="contained" disabled>
-            Disabled
-          </Button>
+       
           <Button variant="text" onClick={handleNext}>
             Next place
           </Button>
@@ -71,36 +69,31 @@ export default function SlideLayout({
       
 
       
-        <Box
-          sx={{
-            display: "flex",
-            gap: 2,
-            flexWrap: "wrap",
-            alignItems: "center",
-          }}
-        >
-          <TextField
-            label="Search by name or city"
-            value={searchTerm}
-            onChange={(e) => onSearchChange(e.target.value)}
-            size="small"
-          />
-          <FormControl size="small" sx={{ minWidth: 200 }}>
-            <InputLabel id="place-select-label">Select place</InputLabel>
-            <Select
-              labelId="place-select-label"
-              label="Select place"
-              value={selectedPlaceId}
-              onChange={(e) => onSelectPlace(Number(e.target.value))}
-            >
-              {places.map((place) => (
-                <MenuItem key={place.id} value={place.id}>
-                  {place.name}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Box>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2, width: "100%" }}>
+  <TextField
+    label="Search by name or city"
+    value={searchTerm}
+    onChange={(e) => onSearchChange(e.target.value)}
+    size="small"
+    fullWidth
+  />
+  <FormControl size="small" fullWidth>
+    <InputLabel id="place-select-label">Select place</InputLabel>
+    <Select
+      labelId="place-select-label"
+      label="Select place"
+      value={selectedPlaceId}
+      onChange={(e) => onSelectPlace(Number(e.target.value))}
+    >
+      {places.map((place) => (
+        <MenuItem key={place.id} value={place.id}>
+          {place.name}
+        </MenuItem>
+      ))}
+    </Select>
+  </FormControl>
+</Box>
+
       </Box>
     </Box>
   );

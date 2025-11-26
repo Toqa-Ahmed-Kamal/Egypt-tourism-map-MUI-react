@@ -22,6 +22,7 @@ export default function App() {
   const [selectedPlaceId, setSelectedPlaceId] = React.useState(PLACES[0].id);
   const [searchTerm, setSearchTerm] = React.useState("");
   const [category, setCategory] = React.useState(0);
+const PANEL_HEIGHT = "45vh";
 
   const theme = React.useMemo(
     () =>
@@ -40,7 +41,7 @@ export default function App() {
             main: "#4e9cff",
           },
         },
-        shape: { borderRadius: 18 },
+        shape: { borderRadius: 5 },
       }),
     [mode]
   );
@@ -59,8 +60,7 @@ export default function App() {
       const q = searchTerm.toLowerCase();
       list = list.filter(
         (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.city.toLowerCase().includes(q)
+          p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q)
       );
     }
 
@@ -80,7 +80,7 @@ export default function App() {
       <CssBaseline />
       <Box
         sx={{
-         height: "100vh",
+          height: "100vh",
           bgcolor: "background.default",
           color: "text.primary",
           display: "flex",
@@ -88,74 +88,83 @@ export default function App() {
         }}
       >
         <TopNavBar mode={mode} onToggleMode={handleToggleMode} />
-      <AppBar
-  position="static"
-  elevation={0}
-  sx={{
-    bgcolor: "background.default",
-    color: "text.primary",
-    display: "none",
-  }}
->
-
-          <Toolbar>
-        
-        
-          </Toolbar>
-        </AppBar>
-
-        <Box
+        <AppBar
+          position="static"
+          elevation={0}
           sx={{
-         height: "calc(100vh - 64px)", 
-            px: 2,
-            pb: 2,
-               pt: 0,
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              lg: "minmax(260px, 360px) 2.2fr minmax(320px, 420px)",
-            },
-            gap: 2.5,
-            alignItems: "stretch",
+            bgcolor: "background.default",
+            color: "text.primary",
+            display: "none",
           }}
         >
-
-          <Box
-            sx={{
-                  height: "calc(100vh - 64px)", 
-              bgcolor: "background.paper",
-              borderRadius: 4,
-              p: 3,
-              overflowY: "auto",
-            }}
-          >
-            <SlideLayout
-              places={filteredPlaces}
-              selectedPlace={selectedPlace}
-              selectedPlaceId={selectedPlaceId}
-              onSelectPlace={setSelectedPlaceId}
-              searchTerm={searchTerm}
-              onSearchChange={setSearchTerm}
-              category={category}
-              onCategoryChange={setCategory}
-            />
-          </Box>
-
+          <Toolbar></Toolbar>
+        </AppBar>
 
 <Box
   sx={{
-    display: "flex",
-    flexDirection: "column",
-    gap: 2,
-    minHeight: 0,
+    height: "calc(100vh - 64px)",
+    px: 2,
+    pb: 2,
+    pt: 0,
+    display: "grid",
+    gridTemplateColumns: {
+      xs: "1fr",
+      lg: "minmax(260px, 360px) 2.2fr minmax(320px, 420px)",
+    },
+    gridTemplateRows: { xs: "auto auto auto", lg: "auto auto" },
+    columnGap: 2.5,
+    rowGap: { xs: 2.5, lg: 0 }, // ← دي اللي هتلزّق الكروت تحت الخريطة
   }}
 >
-  <MapPanel
-    places={filteredPlaces}
-    selectedPlace={selectedPlace}
-    onSelectPlace={setSelectedPlaceId}
-  />
-  <Box sx={{ flex: 1, minHeight: 0 }}>
+
+  {/* SlideLayout — العمود 1، الصف 1 فقط */}
+  <Box
+    sx={{
+      gridColumn: { lg: "1 / 2" },
+      gridRow: { lg: "1 / 2" },         // <-- كان span 2
+      height: { xs: "auto", md: "45vh" },
+      bgcolor: "background.paper",
+      borderRadius: 4,
+      p: 3,
+      overflowY: "auto",
+    }}
+  >
+    <SlideLayout
+      places={filteredPlaces}
+      selectedPlace={selectedPlace}
+      selectedPlaceId={selectedPlaceId}
+      onSelectPlace={setSelectedPlaceId}
+      searchTerm={searchTerm}
+      onSearchChange={setSearchTerm}
+      category={category}
+      onCategoryChange={setCategory}
+    />
+  </Box>
+
+  {/* MapPanel — العمود 2، الصف 1 */}
+  <Box sx={{ gridColumn: { lg: "2 / 3" }, gridRow: { lg: "1 / 2" } }}>
+    <MapPanel
+      places={filteredPlaces}
+      selectedPlace={selectedPlace}
+      onSelectPlace={setSelectedPlaceId}
+      mapHeight="45vh"
+    />
+  </Box>
+
+  {/* DataDisplayPanel — العمود 3، يمتد صفّين */}
+  <Box sx={{ gridColumn: { lg: "3 / 4" }, gridRow: { lg: "1 / span 2" }, minHeight: 0 }}>
+    <DataDisplayPanel
+      places={filteredPlaces}
+      selectedPlaceId={selectedPlaceId}
+      selectedPlace={selectedPlace}
+      onSelectPlace={setSelectedPlaceId}
+      category={category}
+      onCategoryChange={setCategory}
+    />
+  </Box>
+
+  {/* MapCardsPanel — الصف 2 تحت الخريطة مباشرة (الأعمدة 1 و 2) */}
+  <Box sx={{ gridColumn: { lg: "1 / 3" }, gridRow: { lg: "2 / 3" }, minHeight: 0 }}>
     <MapCardsPanel
       places={filteredPlaces}
       selectedPlaceId={selectedPlaceId}
@@ -164,20 +173,6 @@ export default function App() {
   </Box>
 </Box>
 
-<Box sx={{ minHeight: 0 }}>
-  <DataDisplayPanel
-    places={filteredPlaces}
-    selectedPlaceId={selectedPlaceId}
-    selectedPlace={selectedPlace}
-    onSelectPlace={setSelectedPlaceId}
-    category={category}
-    onCategoryChange={setCategory}
-  />
-</Box>
-
-
-       
-        </Box>
       </Box>
     </ThemeProvider>
   );
