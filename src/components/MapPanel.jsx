@@ -27,6 +27,7 @@ export default function MapPanel({ places, selectedPlace, onSelectPlace }) {
         p: 2,
         borderRadius: 4,
         bgcolor: "background.paper",
+        
       }}
     >
    

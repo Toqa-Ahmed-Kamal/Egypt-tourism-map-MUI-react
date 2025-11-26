@@ -18,6 +18,7 @@ export default function MapCardsPanel({
   return (
     <Paper
       sx={{
+        // شيل المارجن اللي كان بيزق البانِل لتحت
         mt: 2,
         p: 2,
         borderRadius: 4,
@@ -34,13 +35,19 @@ export default function MapCardsPanel({
           pr: 0.5,
         }}
       >
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
-            gap: 2,
-          }}
-        >
+ <Box
+  sx={{
+    display: "grid",
+    gridTemplateColumns: {
+      xs: "repeat(2, 1fr)", // موبايل: 2
+      sm: "repeat(3, 1fr)", // تابلت صغير: 3
+      md: "repeat(4, 1fr)", // من md: 4
+      lg: "repeat(5, 1fr)", // شاشات كبيرة: 5 (اختياري)
+    },
+    gap: 2,
+  }}
+>
+
           {highlights.map((place) => {
             const image =
               place.image ||
